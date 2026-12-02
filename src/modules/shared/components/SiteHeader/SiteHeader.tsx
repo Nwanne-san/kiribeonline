@@ -1,13 +1,13 @@
 "use client";
 
 import CloseIcon from "@mui/icons-material/Close";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
+// import FacebookIcon from "@mui/icons-material/Facebook";
+// import InstagramIcon from "@mui/icons-material/Instagram";
+// import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import MenuIcon from "@mui/icons-material/Menu";
-import MusicNoteIcon from "@mui/icons-material/MusicNote";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import YouTubeIcon from "@mui/icons-material/YouTube";
+// import MusicNoteIcon from "@mui/icons-material/MusicNote";
+// import TwitterIcon from "@mui/icons-material/Twitter";
+// import YouTubeIcon from "@mui/icons-material/YouTube";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -18,7 +18,7 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import type { SvgIconComponent } from "@mui/icons-material";
+// import type { SvgIconComponent } from "@mui/icons-material";
 import NextLink from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -26,6 +26,7 @@ import { NAV_MAX_HEADER_LINKS } from "@/constants";
 import { PublicRoutes } from "@/routes/public.routes";
 import type { PublicCategory } from "@/lib/content/query-categories";
 import type { SiteSettings } from "@/modules/shared/types/content";
+import { resolveSocialLinks } from "@/modules/shared/components/social";
 import { KiribeButton, publicRoute } from "@/modules/shared/components/ui";
 import {
   BrandMark,
@@ -37,7 +38,11 @@ import { HeaderSearch } from "./HeaderSearch";
 
 type NavLink = { label: string; href: string };
 
-/** Social rail — Figma V5 nav. Icons resolve to admin-configured links by platform. */
+/**
+ * Social rail — Figma V5 nav. Icons resolve to admin-configured links by platform.
+ * Hidden from the navbar for now; restore with the icon imports above when needed.
+ */
+/*
 const SOCIAL_ICONS: { key: string; label: string; Icon: SvgIconComponent }[] = [
   { key: "facebook", label: "Facebook", Icon: FacebookIcon },
   { key: "instagram", label: "Instagram", Icon: InstagramIcon },
@@ -94,6 +99,7 @@ function SocialRail({ socialLinks }: { socialLinks?: SiteSettings["socialLinks"]
     </Stack>
   );
 }
+*/
 
 /** Primary nav as designed in Figma 2001:2 — fixed order, six labels. */
 const PRIMARY_NAV: { label: string; slug: string }[] = [
@@ -231,7 +237,7 @@ export function SiteHeader({
             <Box sx={{ flex: { xs: 1, lg: 0 } }} />
 
             <Stack direction="row" spacing={1} alignItems="center" sx={{ flexShrink: 0 }}>
-              <SocialRail socialLinks={siteSettings?.socialLinks} />
+              {/* <SocialRail socialLinks={siteSettings?.socialLinks} /> */}
               <HeaderSearch categories={navCategories} />
               {/*
                 Sharp corners, Outfit, uppercase, tracking and padding now come
@@ -439,7 +445,7 @@ export function SiteFooter({
   const tagline =
     siteSettings?.seoDefaults?.description ??
     "Your source for thoughtful entertainment journalism.";
-  const socialLinks = siteSettings?.socialLinks ?? [];
+  const socialLinks = resolveSocialLinks(siteSettings?.socialLinks);
   const sections = FOOTER_SECTIONS;
   // Two editable columns sit between the brand block and Follow — keep the
   // Figma four-column grid intact even if an admin saved more.
@@ -552,7 +558,7 @@ export function SiteFooter({
             <Typography sx={colHeadingSx}>Follow</Typography>
             <Stack spacing={1.25}>
               {(socialLinks.length > 0
-                ? socialLinks.map((link) => ({ label: link.platform, href: link.url }))
+                ? socialLinks
                 : [
                     { label: "Instagram", href: "#" },
                     { label: "Twitter", href: "#" },
