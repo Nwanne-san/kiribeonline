@@ -1,7 +1,7 @@
 /**
- * 2 hours in milliseconds, matching DEFAULT_ADMIN_TOKEN_TTL_SECONDS (7200 seconds).
+ * 7 days in milliseconds, matching DEFAULT_ADMIN_TOKEN_TTL_SECONDS (604800 seconds).
  */
-export const ADMIN_SESSION_TTL_MS = 2 * 60 * 60 * 1000;
+export const ADMIN_SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const ADMIN_SESSION_EXPIRES_KEY = "kiribe_admin_session_expires_at";
 

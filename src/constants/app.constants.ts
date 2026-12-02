@@ -96,11 +96,12 @@ export const RATE_LIMIT_WINDOW_15_MIN_MS = 15 * 60 * 1000;
 export const RATE_LIMIT_WINDOW_1_HOUR_MS = 60 * 60 * 1000;
 
 /**
- * Admin session token lifetime (seconds). Short by default (2h) per
- * AUTH-HARDENING §2 — override with `ADMIN_TOKEN_TTL_SECONDS`. Payload issues a
- * fresh token on each authenticated request, so active sessions roll forward.
+ * Admin session token lifetime (seconds). Default 7 days — override with
+ * `ADMIN_TOKEN_TTL_SECONDS`. Payload issues a fresh token on each
+ * authenticated request, so active sessions roll forward; idle sessions
+ * expire after the TTL.
  */
-export const DEFAULT_ADMIN_TOKEN_TTL_SECONDS = 60 * 60 * 2;
+export const DEFAULT_ADMIN_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7;
 
 export const DEFAULT_LIST_REVALIDATE_SECONDS = 60;
 

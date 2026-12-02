@@ -23,7 +23,7 @@ Legend: ✅ done · 🔨 in progress · ⬜ planned
 - ✅ Generic, non-enumerating errors ("Invalid email or password") in `api/admin/auth/login`.
 - ✅ Login rejects non-`active` accounts post-credential-check (pending/suspended get the same generic 401, no cookie).
 - ✅ Cookie flags set: `httpOnly` + `secure` (prod) + `sameSite=lax`.
-- ✅ **Short access-token TTL — 2h default** (`DEFAULT_ADMIN_TOKEN_TTL_SECONDS`, override `ADMIN_TOKEN_TTL_SECONDS`). Payload re-issues a token per authenticated request so active admins roll forward; idle sessions expire fast.
+- ✅ **Access-token TTL — 7-day default** (`DEFAULT_ADMIN_TOKEN_TTL_SECONDS`, override `ADMIN_TOKEN_TTL_SECONDS`). Payload re-issues a token per authenticated request so active admins roll forward; idle sessions expire at the TTL. Raised from 2h after editors reported being logged out mid-edit.
 
 ## 3. Rate limiting & brute-force — ✅ core done
 

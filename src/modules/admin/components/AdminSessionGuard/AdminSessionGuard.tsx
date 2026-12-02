@@ -17,9 +17,9 @@ import {
  * Guard mounted on every authenticated admin route.
  *
  * Enforces:
- * 1. 2-hour max session lifespan: force-logs out after 2 hours with a warning toast.
+ * 1. 7-day max session lifespan: force-logs out after the TTL with a warning toast.
  * 2. Unauthorized (401) interception: when a session expires mid-use or fails
- *    an auth check (e.g. user returns to an idle tab hours later and tries to make
+ *    an auth check (e.g. user returns to an idle tab days later and tries to make
  *    changes), forcefully clears the session via POST /api/admin/auth/logout, displays
  *    a session-expired toast, and redirects to /admin/login with ?next=.
  */
@@ -31,7 +31,7 @@ export function AdminSessionGuard() {
     if (pathname === AdminRoutes.login) return;
 
     // If an authenticated admin arrives without a tracked expiration,
-    // establish their 2-hour session clock now.
+    // establish their session clock now.
     if (getAdminSessionExpiresAt() === null) {
       setAdminSessionExpiry(ADMIN_SESSION_TTL_MS);
     }
