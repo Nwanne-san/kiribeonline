@@ -20,25 +20,35 @@ function mapReelDoc(doc: Record<string, unknown>): PublicReel {
   };
 }
 
+export type ReelPlatform = "instagram" | "tiktok" | "youtube";
+
 export type PublicReelsPage = {
   docs: PublicReel[];
   totalDocs: number;
   totalPages: number;
   page: number;
+  platform: ReelPlatform | undefined;
 };
 
 /**
  * Public reels feed — powers `/categories/videos`. Reels marked
  * `published=false` are hidden (matches the collection's read access) and
  * `sortOrder` DESC lets editors pin latest at the top.
+ *
+ * Pass `platform` to restrict to a single platform (URL-driven filter).
  */
-export async function getPublishedReels(page = 1): Promise<PublicReelsPage> {
+export async function getPublishedReels(
+  page = 1,
+  platform?: ReelPlatform
+): Promise<PublicReelsPage> {
   const payload = await getPayloadClient();
   const safePage = Math.max(1, page);
+  const where: Record<string, unknown> = { published: { equals: true } };
+  if (platform) where.platform = { equals: platform };
   try {
     const result = await payload.find({
       collection: "reels",
-      where: { published: { equals: true } },
+      where,
       sort: ["-sortOrder", "-updatedAt"],
       limit: PAGE_SIZE,
       page: safePage,
@@ -51,9 +61,10 @@ export async function getPublishedReels(page = 1): Promise<PublicReelsPage> {
       totalDocs: result.totalDocs,
       totalPages: result.totalPages,
       page: result.page ?? safePage,
+      platform,
     };
   } catch (err) {
     console.warn("[reels] getPublishedReels failed:", err);
-    return { docs: [], totalDocs: 0, totalPages: 0, page: safePage };
+    return { docs: [], totalDocs: 0, totalPages: 0, page: safePage, platform };
   }
 }

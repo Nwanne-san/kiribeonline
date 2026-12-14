@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategoriesForPublic, getPublishedReels } from "@/lib/content";
+import type { ReelPlatform } from "@/lib/content/query-reels";
 import { getSpotlightArchiveData } from "@/lib/content/query-creators";
 import {
   breadcrumbListSchema,
@@ -98,7 +99,12 @@ export default async function Page({ params, searchParams }: PageProps) {
   // generic archive was always empty here.
   if (slug === "videos") {
     const page = Math.max(1, Number(sp?.page ?? 1) || 1);
-    const { docs: reels, totalDocs, totalPages, page: currentPage } = await getPublishedReels(page);
+    const rawPlatform = sp?.platform;
+    const PLATFORMS: ReelPlatform[] = ["instagram", "tiktok", "youtube"];
+    const platform = PLATFORMS.includes(rawPlatform as ReelPlatform)
+      ? (rawPlatform as ReelPlatform)
+      : undefined;
+    const { docs: reels, totalDocs, totalPages, page: currentPage } = await getPublishedReels(page, platform);
     return (
       <>
         <JsonLd
@@ -120,6 +126,7 @@ export default async function Page({ params, searchParams }: PageProps) {
           totalDocs={totalDocs}
           totalPages={totalPages}
           currentPage={currentPage}
+          activePlatform={platform}
         />
       </>
     );
