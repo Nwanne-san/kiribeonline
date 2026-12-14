@@ -15,7 +15,7 @@ export type ReelInput = {
 
 export async function listReelsAdmin() {
   const payload = await getPayloadClient();
-  return payload.find({ collection: "reels", sort: "sortOrder", limit: 100, depth: 1, overrideAccess: true });
+  return payload.find({ collection: "reels", sort: "sortOrder", pagination: false, depth: 1, overrideAccess: true });
 }
 
 export async function getReelAdmin(id: string) {

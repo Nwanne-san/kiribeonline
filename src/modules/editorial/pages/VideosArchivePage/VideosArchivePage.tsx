@@ -2,6 +2,7 @@
 
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
+import Link from "next/link";
 import type { PublicReel } from "@/lib/content/query-homepage";
 import { CategoryHero } from "@/modules/editorial/components/CategoryHero";
 import { useReelModal } from "@/modules/editorial/hooks/useReelModal";
@@ -13,6 +14,9 @@ import { CATEGORY_COLORS } from "@/theme/category-colors";
 
 type VideosArchivePageProps = {
   reels: PublicReel[];
+  totalDocs: number;
+  totalPages: number;
+  currentPage: number;
 };
 
 const ACCENT = CATEGORY_COLORS.videos?.bg ?? "#6B1D2A";
@@ -23,7 +27,7 @@ const ACCENT = CATEGORY_COLORS.videos?.bg ?? "#6B1D2A";
  * archive expects articles-tagged-with-category, which was always empty for
  * Videos because reels live in a separate collection.
  */
-export function VideosArchivePage({ reels }: VideosArchivePageProps) {
+export function VideosArchivePage({ reels, totalDocs, totalPages, currentPage }: VideosArchivePageProps) {
   // URL-driven (`?modal=video&reel=<id>`) so an open video is linkable and
   // closes with the browser Back button.
   const { activeReel, open: openReel, close: closeReel } = useReelModal(reels);
@@ -60,7 +64,8 @@ export function VideosArchivePage({ reels }: VideosArchivePageProps) {
               </KiribeTypography>
               <Box sx={{ mt: 1, width: 32, height: 2, bgcolor: "secondary.main" }} />
               <KiribeTypography sx={{ mt: 1.5, fontSize: "0.875rem", color: "#6A7282" }}>
-                {reels.length} {reels.length === 1 ? "video" : "videos"}
+                {totalDocs} {totalDocs === 1 ? "video" : "videos"}
+                {totalPages > 1 && ` · page ${currentPage} of ${totalPages}`}
               </KiribeTypography>
             </Box>
 
@@ -71,6 +76,43 @@ export function VideosArchivePage({ reels }: VideosArchivePageProps) {
                 </Grid>
               ))}
             </Grid>
+
+            {totalPages > 1 && (
+              <Box
+                sx={{
+                  mt: { xs: 5, md: 7 },
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 2,
+                }}
+              >
+                {currentPage > 1 ? (
+                  <Link
+                    href={`?page=${currentPage - 1}`}
+                    className="inline-flex items-center gap-1.5 rounded-none border border-current px-5 py-2 text-sm font-medium uppercase tracking-widest text-burgundy transition-colors hover:bg-burgundy hover:text-white"
+                  >
+                    ← Previous
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-none border border-border-soft px-5 py-2 text-sm font-medium uppercase tracking-widest text-muted-soft opacity-40 cursor-default">
+                    ← Previous
+                  </span>
+                )}
+                {currentPage < totalPages ? (
+                  <Link
+                    href={`?page=${currentPage + 1}`}
+                    className="inline-flex items-center gap-1.5 rounded-none border border-current px-5 py-2 text-sm font-medium uppercase tracking-widest text-burgundy transition-colors hover:bg-burgundy hover:text-white"
+                  >
+                    Next →
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-none border border-border-soft px-5 py-2 text-sm font-medium uppercase tracking-widest text-muted-soft opacity-40 cursor-default">
+                    Next →
+                  </span>
+                )}
+              </Box>
+            )}
           </>
         )}
       </EditorialContainer>
