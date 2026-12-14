@@ -1,3 +1,4 @@
+import type { Where } from "payload";
 import { getPayloadClient } from "@/lib/payload/get-payload";
 import { mapPayloadMedia } from "./map-article";
 import type { PublicReel } from "./query-homepage";
@@ -43,8 +44,9 @@ export async function getPublishedReels(
 ): Promise<PublicReelsPage> {
   const payload = await getPayloadClient();
   const safePage = Math.max(1, page);
-  const where: Record<string, unknown> = { published: { equals: true } };
-  if (platform) where.platform = { equals: platform };
+  const where: Where = platform
+    ? { and: [{ published: { equals: true } }, { platform: { equals: platform } }] }
+    : { published: { equals: true } };
   try {
     const result = await payload.find({
       collection: "reels",
