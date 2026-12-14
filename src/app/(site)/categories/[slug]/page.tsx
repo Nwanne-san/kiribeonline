@@ -13,6 +13,7 @@ import { VideosArchivePage } from "@/modules/editorial/pages/VideosArchivePage";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -58,8 +59,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({ params, searchParams }: PageProps) {
   const { slug } = await params;
+  const sp = searchParams ? await searchParams : {};
 
   const canonical = `/categories/${slug}`;
 
@@ -95,7 +97,8 @@ export default async function Page({ params }: PageProps) {
   // collection and never carried the `videos` category tag on articles, so the
   // generic archive was always empty here.
   if (slug === "videos") {
-    const reels = await getPublishedReels(48);
+    const page = Math.max(1, Number(sp?.page ?? 1) || 1);
+    const { docs: reels, totalDocs, totalPages, page: currentPage } = await getPublishedReels(page);
     return (
       <>
         <JsonLd
@@ -112,7 +115,12 @@ export default async function Page({ params }: PageProps) {
             { name: "Videos", url: canonical },
           ])}
         />
-        <VideosArchivePage reels={reels} />
+        <VideosArchivePage
+          reels={reels}
+          totalDocs={totalDocs}
+          totalPages={totalPages}
+          currentPage={currentPage}
+        />
       </>
     );
   }
