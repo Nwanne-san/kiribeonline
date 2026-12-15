@@ -20,7 +20,12 @@ export function resolveMediaUrl(
   }
 
   if (source.url) {
+    // Payload's generateFileURL hook produces absolute R2 CDN URLs — return
+    // them directly. Never prepend R2_PUBLIC_URL to a URL that is already
+    // absolute, and never prepend it to a Payload API route (/api/media/file/…)
+    // which is a local proxy path, not an R2 object key.
     if (source.url.startsWith("http")) return source.url;
+    if (source.url.startsWith("/api/")) return source.url;
     const base = getR2PublicBaseUrl();
     if (base) {
       return `${base.replace(/\/$/, "")}/${source.url.replace(/^\//, "")}`;

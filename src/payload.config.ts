@@ -111,7 +111,19 @@ export default buildConfig({
     ? [
         s3Storage({
           collections: {
-            media: true,
+            media: {
+              // Without generateFileURL, the storage adapter defaults to the
+              // private S3 API endpoint (account-id.r2.cloudflarestorage.com/bucket/file)
+              // which requires AWS auth and is never reachable from a browser.
+              // This hook runs on every Payload read and rewrites the url (and
+              // every size-variant url) to the R2 public CDN origin so the
+              // browser gets a directly loadable URL with no Vercel optimizer
+              // hop in between.
+              generateFileURL: ({ filename }) => {
+                const base = (process.env.R2_PUBLIC_URL ?? "").replace(/\/$/, "");
+                return filename ? `${base}/${filename}` : base;
+              },
+            },
           },
           bucket: process.env.R2_BUCKET_NAME || "",
           config: {
