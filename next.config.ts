@@ -100,12 +100,16 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns,
-    // Serve AVIF/WebP where the browser supports it; the optimizer negotiates
-    // via the Accept header.
-    formats: ["image/avif", "image/webp"],
-    // Media is immutable once uploaded (hashed filenames), so cache optimized
-    // variants at the edge for a day minimum.
-    minimumCacheTTL: 86400,
+    // Payload converts every upload to WebP (quality 82) and generates four
+    // Sharp-resized variants (thumbnail / card / wide / og) stored in R2.
+    // R2 is fronted by Cloudflare's CDN, so images are already optimised and
+    // globally cached before they reach the browser. Routing them through
+    // Vercel's /_next/image pipeline a second time adds no quality benefit and
+    // counts against the plan's image-optimisation quota, which causes 402
+    // responses when the monthly limit is reached. Setting unoptimised bypasses
+    // the pipeline and lets next/image render a plain <img> that hits R2/CDN
+    // directly.
+    unoptimized: true,
   },
 };
 
