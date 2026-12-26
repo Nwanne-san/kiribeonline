@@ -13,6 +13,13 @@ import { CmsPage } from "@/modules/marketing/pages/CmsPage";
  */
 export const dynamic = "force-dynamic";
 
+// Opt dynamic segments into ISR: no params are pre-rendered at build, but each
+// slug is rendered once on first request, then served from cache (see the
+// `revalidate` window in the (site) layout + on-demand revalidatePath hooks).
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {
