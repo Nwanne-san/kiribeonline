@@ -1,1 +1,2 @@
-export { KiribeLink, publicRoute, type KiribeLinkProps } from "./KiribeLink";
+export { KiribeLink, type KiribeLinkProps } from "./KiribeLink";
+export { publicRoute } from "./publicRoute";

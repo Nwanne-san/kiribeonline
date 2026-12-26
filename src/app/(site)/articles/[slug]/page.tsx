@@ -21,6 +21,13 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Opt dynamic segments into ISR: no params are pre-rendered at build, but each
+// slug is rendered once on first request, then served from cache (see the
+// `revalidate` window in the (site) layout + on-demand revalidatePath hooks).
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const doc = await queryArticleBySlug(slug);
