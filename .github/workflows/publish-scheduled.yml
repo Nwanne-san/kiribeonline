@@ -20,10 +20,11 @@ name: publish-scheduled-articles
 
 on:
   schedule:
-    # Every 15 minutes (was 5): cuts invocations by two thirds. Scheduled posts
-    # go live within 15 min of their slot. The endpoint is now a single cheap
-    # SQL check when nothing is due.
-    - cron: "*/15 * * * *"
+    # 30 runs/day: every 30 min, 07:00-21:30 UTC (08:00-22:30 WAT). Scheduled
+    # posts are rare, so this keeps invocations (and Neon wake-ups) low while
+    # still publishing within 30 min of the slot during the working day.
+    # Posts scheduled overnight go out at the daily vercel.json cron (05:00 UTC).
+    - cron: "0,30 7-21 * * *"
   # Manual trigger for debugging or one-off flushes.
   workflow_dispatch: {}
 
