@@ -49,6 +49,7 @@
     "js-cookie": "^3.0.5",
     "next": "15.4.11",
     "payload": "3.49.1",
+    "pg": "^8.16.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.80.0",

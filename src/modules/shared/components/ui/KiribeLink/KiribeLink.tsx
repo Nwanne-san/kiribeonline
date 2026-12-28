@@ -3,7 +3,6 @@
 import MuiLink, { type LinkProps as MuiLinkProps } from "@mui/material/Link";
 import type { SxProps, Theme } from "@mui/material/styles";
 import NextLink from "next/link";
-import { PublicRoutes } from "@/routes/public.routes";
 
 type KiribeLinkVariant = "default" | "navLink" | "footerLink";
 
@@ -72,18 +71,4 @@ export function KiribeLink({
       {children}
     </MuiLink>
   );
-}
-
-/** Build a public route path from enum + params (e.g. article slug). */
-export function publicRoute(
-  route: PublicRoutes,
-  params?: Record<string, string>
-): string {
-  let path = route as string;
-  if (params) {
-    Object.entries(params).forEach(([key, value]) => {
-      path = path.replace(`:${key}`, encodeURIComponent(value));
-    });
-  }
-  return path;
 }
