@@ -20,9 +20,10 @@ name: publish-scheduled-articles
 
 on:
   schedule:
-    # Every 5 minutes. GitHub's minimum granularity + it aligns with common
-    # scheduling UIs (editors pick :00 / :05 / :10 etc).
-    - cron: "*/5 * * * *"
+    # Every 15 minutes (was 5): cuts invocations by two thirds. Scheduled posts
+    # go live within 15 min of their slot. The endpoint is now a single cheap
+    # SQL check when nothing is due.
+    - cron: "*/15 * * * *"
   # Manual trigger for debugging or one-off flushes.
   workflow_dispatch: {}
 
