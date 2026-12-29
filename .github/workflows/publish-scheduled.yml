@@ -12,6 +12,8 @@
 #     (or the production origin; use the same URL Vercel would call)
 #   - Repo secret PUBLISH_CRON_TOKEN → the value of the CRON_SECRET env var
 #     on Vercel Production. `requireCronSecret` compares them.
+#   - Repo secret VERCEL_BYPASS_SECRET → Vercel "Protection Bypass for
+#     Automation" secret. Stops the firewall answering GitHub runners with 429.
 #
 # The action is idempotent (server-side lookup by publishedAt <= now), so a
 # rare double invocation from GitHub retry is harmless.
@@ -43,6 +45,7 @@ jobs:
         env:
           URL: ${{ secrets.PUBLISH_CRON_URL }}
           TOKEN: ${{ secrets.PUBLISH_CRON_TOKEN }}
+          BYPASS: ${{ secrets.VERCEL_BYPASS_SECRET }}
         run: |
           if [ -z "$URL" ] || [ -z "$TOKEN" ]; then
             echo "::error::PUBLISH_CRON_URL or PUBLISH_CRON_TOKEN not set"
@@ -56,6 +59,7 @@ jobs:
             --max-time 60 \
             -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/json" \
+            -H "x-vercel-protection-bypass: $BYPASS" \
             "$URL" \
             > /tmp/publish-response.json
           # Log just the numbers — the endpoint returns `{ published: N }`.
